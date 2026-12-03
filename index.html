@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Астральный | Full-Stack & Bot Developer</title>
+    <!-- Подключаем массивные жирные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #07070b;
+            --card-bg: rgba(18, 18, 28, 0.72);
+            --accent-yellow: #ffd600;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #7000ff;
+            --text-main: #ffffff;
+            --text-muted: #a0a5b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Анимированный фон с сеткой и светящимися сферами */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 214, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 45px 45px;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(45px); }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--accent-yellow);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-purple);
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-cyan);
+            top: 40%;
+            left: 55%;
+            animation-duration: 16s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 80px) scale(1.2); }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Шапка / Hero-блок */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        /* Контейнер для твоего фото с неоновым кольцом */
+        .avatar-wrapper {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin-bottom: 30px;
+            animation: avatarFloat 4s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent-yellow), var(--accent-cyan), var(--accent-purple), var(--accent-yellow));
+            animation: spinRing 4s linear infinite;
+            z-index: 0;
+        }
+
+        .avatar-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            filter: blur(25px);
+            opacity: 0.4;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+
+        .avatar-wrapper:hover::after {
+            opacity: 0.85;
+        }
+
+        .avatar-img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg-dark);
+            background: #ffffff;
+            z-index: 1;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar-wrapper:hover .avatar-img {
+            transform: scale(1.07) rotate(6deg);
+        }
+
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+
+        /* Бейдж статуса */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 214, 0, 0.12);
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            box-shadow: 0 0 20px rgba(255, 214, 0, 0.25);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff66;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff66;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        /* Главный жирный заголовок */
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, var(--accent-yellow), var(--accent-cyan), #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite, slideUp 0.8s ease-out;
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        /* Печатающийся текст */
+        .typing-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--accent-cyan);
+            min-height: 40px;
+            margin-bottom: 35px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            background-color: var(--accent-yellow);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Кнопки */
+        .cta-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 34px;
+            border-radius: 14px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255, 214, 0, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 214, 0, 0.65);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.25);
+        }
+
+        /* Секции */
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 70px 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title span {
+            color: var(--accent-yellow);
+        }
+
+        /* Карточки */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(35px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-color: var(--accent-yellow);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 214, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: iconBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .card p {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Стек технологий (бегущая строка + теги) */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #fff;
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-cyan);
+            color: #000;
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+        }
+
+        /* Терминал блок */
+        .terminal {
+            background: #0b0c12;
+            border: 2px solid #23263a;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .dot { width: 13px; height: 13px; border-radius: 50%; }
+        .dot.r { background: #ff5f56; }
+        .dot.y { background: #ffbd2e; }
+        .dot.g { background: #27c93f; }
+
+        .code-line {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #d4d4d4;
+        }
+        .kw { color: #ff79c6; }
+        .fn { color: #50fa7b; }
+        .str { color: var(--accent-yellow); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Анимированный фон -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <!-- Главный экран -->
+        <header class="hero">
+            <div class="avatar-wrapper" title="Нажми на меня!">
+                <!-- Твое прикрепленное фото -->
+                <img src="images (6).jfif" alt="Аватар" class="avatar-img" id="avatar">
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                ONLINE // ГОТОВ К НОВЫМ ПРОЕКТАМ
+            </div>
+
+            <h1>Привет, я Астральный</h1>
+
+            <div class="typing-box">
+                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+
+            <div class="cta-group">
+                <a href="#about" class="btn btn-primary">Чем я занимаюсь</a>
+                <a href="https://t.me/astra1ny" target="_blank" class="btn btn-secondary">Написать в Telegram</a>
+            </div>
+        </header>
+
+        <!-- О себе / Направления -->
+        <section id="about">
+            <h2 class="section-title"><span>//</span> ЧЕМ Я ЗАНИМАЮСЬ</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>TELEGRAM БОТЫ И MINI APPS</h3>
+                    <p>Пишу умных ботов любой сложности: от автоматизации и приёма платежей до полноценных веб-приложений прямо внутри Telegram.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>ВЕБ-РАЗРАБОТКА И ПРОТОТИПЫ</h3>
+                    <p>Создаю современные сайты, лендинги, интерактивные интерфейсы и бэкенд на Python. Делаю так, чтобы всё летало и выглядело сочно.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>СКРИПТЫ И АВТОМАТИЗАЦИЯ</h3>
+                    <p>Пишу кастомные скрипты, парсеры, игровые прототипы и утилиты под любые задачи. Превращаю рутину в пару строчек кода.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Стек технологий -->
+        <section>
+            <h2 class="section-title"><span>//</span> МОЙ АРСЕНАЛ</h2>
+            <div class="skills-wrap">
+                <div class="skill-tag">Python 3</div>
+                <div class="skill-tag">HTML5 & CSS3</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">aiogram / Telebot</div>
+                <div class="skill-tag">Flask & API</div>
+                <div class="skill-tag">SQLite / Firebase</div>
+                <div class="skill-tag">UI/UX Дизайн</div>
+                <div class="skill-tag">Автоматизация</div>
+            </div>
+        </section>
+
+        <!-- Живой блок с кодом -->
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot r"></div>
+                <div class="dot y"></div>
+                <div class="dot g"></div>
+            </div>
+            <div class="code-line"><span class="kw">class</span> <span class="fn">Developer</span>:</div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;alias = <span class="str">"Астральный"</span></div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;telegram = <span class="str">"@astra1ny"</span></div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;passion = [<span class="str">"Чистый код"</span>, <span class="str">"Крутые анимации"</span>, <span class="str">"Сложные задачи"</span>]</div>
+            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">create_magic</span>(self): <span class="kw">return</span> <span class="str">"100% результат"</span></div>
+        </div>
+
+        <footer>
+            MADE WITH CODE &amp; PASSION // 2026
+        </footer>
+    </div>
+
+    <script>
+        // 1. Эффект печатной машинки
+        const phrases = [
+            "Пишу мощный код на Python и JS...",
+            "Создаю Telegram ботов и Web Apps...",
+            "Делаю сайты с крутыми анимациями...",
+            "Автоматизирую всё, что движется..."
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedEl = document.getElementById("typed-text");
+
+        function typeLoop() {
+            const current = phrases[phraseIndex];
+            if (isDeleting) {
+                typedEl.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedEl.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 35 : 70;
+
+            if (!isDeleting && charIndex === current.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // 2. Плавное появление карточек при скролле
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, idx * 150);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        cards.forEach(card => observer.observe(card));
+
+        // 3. Интерактив при клике на аватарку (крутится на 360)
+        const avatar = document.getElementById('avatar');
+        let deg = 0;
+        avatar.addEventListener('click', () => {
+            deg += 360;
+            avatar.style.transform = `rotate(${deg}deg) scale(1.1)`;
+            setTimeout(() => {
+                avatar.style.transform = `rotate(${deg}deg) scale(1)`;
+            }, 300);
+        });
+    </script>
+</body>
+</html>
